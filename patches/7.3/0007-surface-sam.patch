@@ -1,8 +1,8 @@
-From 4ad6e3d96260d12e52195c943cd84ead1539aa08 Mon Sep 17 00:00:00 2001
+From a991d62c6bf81f153acf7dd5ac21eb87a241c6fc Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Fri, 17 Jun 2022 02:14:00 +0200
-Subject: [PATCH] rtc: Add basic support for RTC via Surface System Aggregator
- Module
+Subject: [PATCH 01/15] rtc: Add basic support for RTC via Surface System
+ Aggregator Module
 
 Signed-off-by: Maximilian Luz <luzmaximilian@gmail.com>
 Patchset: surface-sam
@@ -179,13 +179,13 @@ index 000000000..f6c17c4e9
 +MODULE_DESCRIPTION("RTC driver for Surface System Aggregator Module");
 +MODULE_LICENSE("GPL");
 -- 
-2.56.1
+2.54.0
 
-From 9f0594c1f6077486b2d18d90b347ee0c40c9e8a2 Mon Sep 17 00:00:00 2001
+From 1ab6300154724036a569000b050c1473f0c6662b Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 20 Apr 2025 01:05:14 +0200
-Subject: [PATCH] platform/surface: aggregator_registry: Add Surface Laptop 7
- (ACPI)
+Subject: [PATCH 02/15] platform/surface: aggregator_registry: Add Surface
+ Laptop 7 (ACPI)
 
 Patchset: surface-sam
 ---
@@ -207,13 +207,13 @@ index 2cb8278d9..a91d72a7d 100644
  	{ "MSHW0118", (unsigned long)ssam_node_group_slg1 },
  
 -- 
-2.56.1
+2.54.0
 
-From c857ad8e75801f8ba1a30495942d334b96519f97 Mon Sep 17 00:00:00 2001
+From 1657adc7637880c26fc050aaae2cb1a4551d19cf Mon Sep 17 00:00:00 2001
 From: Jan Baisch <jan.baisch@protonmail.com>
 Date: Wed, 12 Aug 2026 14:52:38 +0200
-Subject: [PATCH] platform/surface: aggregator_registry: Add Surface Pro 12
- (Intel)
+Subject: [PATCH 03/15] platform/surface: aggregator_registry: Add Surface Pro
+ 12 (Intel)
 
 Add SAM client device nodes for the Surface Pro 12 (Intel), identified
 by the MSHW0743 platform-hub ACPI ID.
@@ -247,12 +247,12 @@ index a91d72a7d..acb8de097 100644
  	{ "MSHW0107", (unsigned long)ssam_node_group_gen5 },
  
 -- 
-2.56.1
+2.54.0
 
-From b5eb02993ff8756ec64bf23362c92d847f543a08 Mon Sep 17 00:00:00 2001
+From 3475b30ff8bba991ca8072c0cd40ce514797df05 Mon Sep 17 00:00:00 2001
 From: Peter Marshall <petms@proton.me>
 Date: Mon, 22 Jun 2026 11:26:33 -0400
-Subject: [PATCH] platform/surface: platform_profile: add fan power state
+Subject: [PATCH 04/15] platform/surface: platform_profile: add fan power state
  handling
 
 Add functionality that switches the fan off if a fan is present when
@@ -367,12 +367,12 @@ index 0e479e35e..203d21aa7 100644
  	},
  };
 -- 
-2.56.1
+2.54.0
 
-From b2584e775e7c2090586fb82d7023a2075989a989 Mon Sep 17 00:00:00 2001
+From a81c9c4cfd7332bfb1e91f0aca6515b1fe036d70 Mon Sep 17 00:00:00 2001
 From: Wu Enqiang <janussss@163.com>
 Date: Sat, 24 Oct 2026 13:49:21 +0800
-Subject: [PATCH] surface: aggregator: propagate -EPROBE_DEFER from
+Subject: [PATCH 05/15] surface: aggregator: propagate -EPROBE_DEFER from
  ssam_irq_setup()
 
 gpiod_get() can fail with -EPROBE_DEFER when the GPIO controller
@@ -434,14 +434,14 @@ index 6a8430cb9..8846d22c6 100644
  
  	if (irq < 0)
 -- 
-2.56.1
+2.54.0
 
-From 1f5c1cff4aeb47dd60f789ca874ede59667c2e33 Mon Sep 17 00:00:00 2001
+From 202fa0a7612f6648df8c456ca427eb89f02ff105 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 11:00:38 +0100
-Subject: [PATCH] platform/surface: platform_profile: fix uninitialized return
- in pm_prepare
+Subject: [PATCH 06/15] platform/surface: platform_profile: fix uninitialized
+ return in pm_prepare
 
 surface_platform_profile_pm_prepare() declares "int status;" without an
 initializer and only assigns it inside the "if (tpd->has_fan)" block.
@@ -481,14 +481,14 @@ index 203d21aa7..38d2c3b23 100644
  	tpd = dev_get_drvdata(dev);
  
 -- 
-2.56.1
+2.54.0
 
-From 70a9b0ee5e0e2fadc7f6d44225416a2db91e2a61 Mon Sep 17 00:00:00 2001
+From 885d1ec750ac24289d8bad1394f15f659de66368 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 9 Nov 2026 18:04:52 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add thermal sensors
- and fan speed for Surface Book 3
+Subject: [PATCH 07/15] platform/surface: aggregator_registry: Add thermal
+ sensors and fan speed for Surface Book 3
 
 The Surface Book 3 EC provides the same thermal sensor (TMP, function 2)
 and fan speed (FAN, instance 1) interfaces as the newer devices that
@@ -530,13 +530,14 @@ index acb8de097..b5b7f24bc 100644
  	&ssam_node_hid_base_keyboard,
  	&ssam_node_hid_base_touchpad,
 -- 
-2.56.1
+2.54.0
 
-From 1d343922a9df427db5538470f4514c5d4209c7fa Mon Sep 17 00:00:00 2001
+From 1df1956cdc43f3a790d031b02775b976c5320a5c Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 12:33:06 +0100
-Subject: [PATCH] hwmon: surface_temp: Add support for the KIP thermal sensors
+Subject: [PATCH 08/15] hwmon: surface_temp: Add support for the KIP thermal
+ sensors
 
 On the Surface Book 3, the base (keyboard and peripheral controller, KIP)
 has its own set of thermal sensors behind the same TMP interface as the
@@ -575,13 +576,13 @@ index cd21f331f..ba51c567a 100644
  };
  MODULE_DEVICE_TABLE(ssam, ssam_temp_match);
 -- 
-2.56.1
+2.54.0
 
-From 2e21355ed8a7f7732220f59ee37ff238511744f8 Mon Sep 17 00:00:00 2001
+From 28f3969cad85b76cb789e0cec82b281272c970c7 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 12:33:06 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add base thermal
+Subject: [PATCH 09/15] platform/surface: aggregator_registry: Add base thermal
  sensors for Surface Book 3
 
 The Surface Book 3 base provides a second set of thermal sensors on the
@@ -636,13 +637,13 @@ index b5b7f24bc..1fa4c2fd9 100644
  	&ssam_node_bas_dtx,
  	&ssam_node_hid_base_keyboard,
 -- 
-2.56.1
+2.54.0
 
-From c2d9e71f63704b7ea22af56f333ddc09450cf31a Mon Sep 17 00:00:00 2001
+From 7c1d8da77174e2bb3b5a0de2e4cb33febeef5da0 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 13:15:45 +0100
-Subject: [PATCH] hwmon: surface_fan: Add support for the KIP fans
+Subject: [PATCH 10/15] hwmon: surface_fan: Add support for the KIP fans
 
 The Surface Book 3 base (keyboard and peripheral controller, KIP) has
 two fans of its own, with the same FAN interface as the fan on the main
@@ -683,14 +684,14 @@ index aafb4ac92..5fb18ae6c 100644
  };
  MODULE_DEVICE_TABLE(ssam, ssam_fan_match);
 -- 
-2.56.1
+2.54.0
 
-From d48ee777a7237162ccad1264109ec3dfa64df205 Mon Sep 17 00:00:00 2001
+From 47d8115adf9560e63ca6a215fb133faab1e837c2 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Sun, 15 Nov 2026 13:15:46 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add base fans for
- Surface Book 3
+Subject: [PATCH 11/15] platform/surface: aggregator_registry: Add base fans
+ for Surface Book 3
 
 The Surface Book 3 base has two fans on the KIP target (instances 1 and
 2), which start up under dGPU load. Add their fan speed nodes below the
@@ -745,14 +746,14 @@ index 1fa4c2fd9..d61dbea04 100644
  	&ssam_node_hid_base_keyboard,
  	&ssam_node_hid_base_touchpad,
 -- 
-2.56.1
+2.54.0
 
-From 9718de8a33e4356ee823aaae421c9dbe517b625d Mon Sep 17 00:00:00 2001
+From 9790c2081022572c01ae7466585b5956f8733c5c Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 17:00:35 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Add has_dptf property
- for battery and AC
+Subject: [PATCH 12/15] platform/surface: aggregator_registry: Add has_dptf
+ property for battery and AC
 
 The battery subsystem of the Surface Aggregator Module EC has two DPTF
 commands: the battery data (command 0x53) and the adapter rating
@@ -1062,13 +1063,13 @@ index d61dbea04..a7141dac9 100644
  	/* Surface Laptop 5 */
  	{ "MSHW0350", (unsigned long)ssam_node_group_sl5 },
 -- 
-2.56.1
+2.54.0
 
-From 46b44821e973a7b2f6eccd9eb9920c5ece154b74 Mon Sep 17 00:00:00 2001
+From 62c30d8854fb56ecef31f80a8875cfc68723878e Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 21:20:34 +0100
-Subject: [PATCH] power: supply: surface_battery: Add DPTF battery data
+Subject: [PATCH 13/15] power: supply: surface_battery: Add DPTF battery data
 
 The battery subsystem of the Surface Aggregator Module EC provides the
 data that platform power management (DPTF) uses: the battery's peak and
@@ -1487,13 +1488,13 @@ index 1273b6082..a3176c34d 100644
  static SIMPLE_DEV_PM_OPS(surface_battery_pm_ops, NULL, surface_battery_resume);
  
 -- 
-2.56.1
+2.54.0
 
-From 9a1fb0a454ea5f9981d7e6a86609568d9f68091c Mon Sep 17 00:00:00 2001
+From fbf21cca4359660b37c063b96a54c8c15d060fb8 Mon Sep 17 00:00:00 2001
 From: Lars Schellhas van Kisfeld
  <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Date: Mon, 16 Nov 2026 21:20:45 +0100
-Subject: [PATCH] power: supply: surface_charger: Add the adapter rating
+Subject: [PATCH 14/15] power: supply: surface_charger: Add the adapter rating
 
 The EC also reports the power rating of the connected adapter (DPTF
 ARTG, command 0x0f), next to the power source (PSRC, 0x0d) that the
@@ -1650,13 +1651,13 @@ index d4bba6b41..e397a0c98 100644
  	psy_cfg.num_supplicants = ARRAY_SIZE(battery_supplied_to);
  
 -- 
-2.56.1
+2.54.0
 
-From 30468578a62e2d4debab47d0297dcce55ed6aefc Mon Sep 17 00:00:00 2001
+From ffde64679ec441f04920d6d76e9e6f2db8348786 Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Tue, 17 Nov 2026 20:30:03 +0100
-Subject: [PATCH] platform/surface: aggregator_registry: Rename SP9 node group
- to SP12
+Subject: [PATCH 15/15] platform/surface: aggregator_registry: Rename SP9 node
+ group to SP12
 
 The ssam_node_group_sp9 group used to be shared by the Surface Pro 9, 10
 and 11 (Intel). Those devices now use ssam_node_group_sp9_dptf, which adds
@@ -1694,5 +1695,5 @@ index a7141dac9..8b3344766 100644
  	/* Surface Book 2 */
  	{ "MSHW0107", (unsigned long)ssam_node_group_gen5 },
 -- 
-2.56.1
+2.54.0
 

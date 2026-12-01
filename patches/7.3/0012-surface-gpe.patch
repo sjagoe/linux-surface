@@ -1,4 +1,4 @@
-From d4f26af5cae14a181f73d346df8020ecdfc2cf33 Mon Sep 17 00:00:00 2001
+From 92fd8ce6da34ad0f8fcb3920f327b51e59ca3e5f Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 12 Mar 2023 01:41:57 +0100
 Subject: [PATCH] platform/surface: gpe: Add support for Surface Pro 9
@@ -47,5 +47,5 @@ index 29b264f2a..ead858cdc 100644
  		.ident = "Surface Book 1",
  		.matches = {
 -- 
-2.56.1
+2.54.0
 

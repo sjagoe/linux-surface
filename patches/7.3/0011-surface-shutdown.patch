@@ -1,7 +1,7 @@
-From 069b5fd28253934dfbbf0c4dfaffd23acae14264 Mon Sep 17 00:00:00 2001
+From 8a2189842cc4d0bf958d960c4461d16e58f5e22d Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Sun, 19 Feb 2023 22:12:24 +0100
-Subject: [PATCH] PCI: Add quirk to prevent calling shutdown method
+Subject: [PATCH 1/2] PCI: Add quirk to prevent calling shutdown method
 
 Work around buggy EFI firmware: On some Microsoft Surface devices
 (Surface Pro 9 and Surface Laptop 5) the EFI ResetSystem call with
@@ -93,12 +93,12 @@ index 97a1096d5..2aab7006a 100644
  	atomic_t	enable_cnt;	/* pci_enable_device has been called */
  
 -- 
-2.56.1
+2.54.0
 
-From 72eab771d6ead535bef4a75df24db14125781fd7 Mon Sep 17 00:00:00 2001
+From 624109090cda5a7dcda75384571dea9cc9e92cf2 Mon Sep 17 00:00:00 2001
 From: LegendaryFire <tristan.balon@outlook.com>
 Date: Wed, 7 Jan 2026 01:06:25 +0100
-Subject: [PATCH] PCI: Add Surface Laptop Studio 2 devices to shutdown ops
+Subject: [PATCH 2/2] PCI: Add Surface Laptop Studio 2 devices to shutdown ops
  quirk
 
 Link: https://github.com/linux-surface/linux-surface/pull/1948
@@ -136,5 +136,5 @@ index 90c27f24a..29827f7f9 100644
 +DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0xa73e, quirk_no_shutdown);  // Thunderbolt 4 NHI
 +DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0xa7a0, quirk_no_shutdown);  // GPU
 -- 
-2.56.1
+2.54.0
 
